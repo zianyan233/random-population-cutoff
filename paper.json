@@ -15,5 +15,6 @@
   "tex": "paper/main.tex",
   "abstract": "We answer the cutoff question in ICALP 2026 article 180, Section 8: a finite almost-sure synchronization cutoff is at most doubly exponential in the number of states. A corrected lower construction matches the tower height, not the exact exponent.",
   "verification": "34 Lean 4.33.1 modules and 91 standard-only probes check the quantitative upper argument under explicitly stated finite-MDP and published fair-flow interfaces; the paper justifies those interfaces and the lower construction. Independently cold replayed and five exact scripts passed.",
-  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+  "doi": "10.5281/zenodo.25134899"
 }

@@ -1,5 +1,7 @@
 # A Doubly Exponential Cut-off for Random Population Control
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25134899.svg)](https://doi.org/10.5281/zenodo.25134899)
+
 [Preprint](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean development](lean) · [Exact checks](verification)
 
 A controller sees a finite population of copies of a Markov decision process and broadcasts one action to all of them. Each copy moves independently. If the controller fails to bring them all into the target set at the same time with probability one for some population size, how large can the **first** such size be?
