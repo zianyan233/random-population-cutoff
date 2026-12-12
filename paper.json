@@ -1,0 +1,19 @@
+{
+  "title": "A Doubly Exponential Cut-off for Random Population Control",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "version": "1.0.0",
+  "status": "preprint",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "We answer the cutoff question in ICALP 2026 article 180, Section 8: a finite almost-sure synchronization cutoff is at most doubly exponential in the number of states. A corrected lower construction matches the tower height, not the exact exponent.",
+  "verification": "34 Lean 4.33.1 modules and 91 standard-only probes check the quantitative upper argument under explicitly stated finite-MDP and published fair-flow interfaces; the paper justifies those interfaces and the lower construction. Independently cold replayed and five exact scripts passed.",
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+}

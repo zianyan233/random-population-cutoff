@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this preprint if you use its results, proofs, or verification code."
+type: software
+title: "A Doubly Exponential Cut-off for Random Population Control"
+authors:
+  - family-names: "Wang"
+    given-names: "Yuanhongde"
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+license: MIT

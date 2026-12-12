@@ -1,0 +1,304 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=29mm,right=29mm,headheight=13pt,headsep=8mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{133F5B}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={A Doubly Exponential Cut-off for Random Population Control},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.09}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\fref}[2]{\href{#1}{#2}}
+\newcommand{\sct}[2]{\par\vspace{4pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\act}{\mathcal A}
+\newcommand{\capw}{\mathcal W}
+\newcommand{\good}{\mathcal G}
+\newcommand{\res}{\mathcal R}
+\newcommand{\kk}{K}
+\newcommand{\qend}{\hfill\(\square\)}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil A cut-off for random population control}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Stochastic control and automata\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11pt}{13.8pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 13 December 2026}\par
+\vspace{5pt}
+{\huge\color{ink}\bfseries A Doubly Exponential Cut-off\\[4pt]for Random Population Control}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small ORCID 0009-0002-0915-1481}\par
+\vspace{4pt}{\color{accent}\hrule}\vspace{7pt}
+
+\lead{Abstract.} A controller broadcasts one action per round to independent copies of a finite Markov decision process. How many copies can be needed to witness failure of almost-sure simultaneous reachability? We prove the doubly exponential upper bound conjectured by Gimbert, Mascle and Totzke. In the uniform support model, even success probability \(1-1/K\) at one explicit test size \(K\le 2^{2^{O(s^4)}}\) suffices for almost-sure success at every finite size. Here \(s\) bounds the number of states of one copy. The proof counts direct contacts with an exceptional token before it reaches a large crowd. The resulting estimate is independent of the horizon. It lets us isolate a smaller experiment, while a regular-language theorem for fair flows supplies paths for arbitrary finite populations.
+
+\sct{1}{The finite test}
+Let \(S\) be a finite state set, \(i\in S\) an initial state, \(\Sigma\) a nonempty finite set of actions, and \(\Delta(v,a)\) a probability law on \(S\) for each \(v\in S,a\in\Sigma\). With \(n\) labelled tokens, a state is an element of \(S^n\). The controller sees this state, chooses a single action \(a\), and each token at \(v\) independently draws its successor from \(\Delta(v,a)\). A strategy wins if, starting from \(i^n\), it reaches \(F^n\) almost surely, for a given \(F\subseteq S\). The visit must be simultaneous; \(F\) need not be absorbing. The \emph{cut-off} is the least losing size, if one exists.
+
+\lead{Theorem 1.} Put \(s=\max(2,|S|)\) and \(\rho(s)=24(s+2)+(4+4(s+2)^3)(s+1)\). Every finite cut-off is at most
+\[
+                         2^{\,2^{\rho(s)}} .
+\]
+There are examples with \(2u+6\) states and cut-off exactly \(2^{2^u}+u\), for every \(u\ge1\).
+
+This answers the cut-off conjecture in \cite[\S8, p.~180:18]{gmt}. The bounds match in tower height, not in the degree of the inner polynomial. Decidability \cite{cfo} and even the exponential-time decision procedure for all populations \cite{gmt} do not by themselves bound the first failure. Nor does the adversarial bound \cite[Theorem~2.7]{adv} apply: a stochastic controller can win despite the existence of infinite runs avoiding the target.
+
+We first prove an upper bound for a more general objective. The central issue is to obtain a family of actions closed under \emph{all} supported outcomes from the evidence of just one large test. A lucky run will supply paths, but its accidental branches may leave a few isolated tokens. We show how to recover from those branches without assuming that the entire winning arena is already known.
+
+\newpage
+\sct{2}{Finite experiments and their values}
+
+\lead{Arenas.} We also use reachability with a safety condition: stop at the first goal or at the first unsafe state, giving the goal priority. In a finite MDP, almost-sure winning is equivalent to membership in a set \(W\) with paths to the goal from every vertex, using only actions at safe vertices whose every possible successor is in \(W\). No action is required at a goal. Indeed a positive-probability history of a winning policy before termination has a winning continuation and a finite successful extension. Take the union of the visited states, including goals, and record the used actions. Conversely, choose at each non-goal a recorded action giving a positive chance to shorten the distance to a goal. Finiteness gives a uniform positive chance of termination within a bounded number of steps from every state of \(W\). Iteration gives probability one. This is the stopped version of \cite[Lemma~2]{gmt}. In particular the final strategy may be stationary even though intermediate arguments allow memory and private randomness.
+
+Only supports matter for this qualitative conclusion. Write \(v\xrightarrow{a}w\) when \(\Delta(v,a)(w)>0\). Replace every law by the uniform law on its support and merge identical support relations; then \(|\Sigma|\le 2^{s^2}\). All numerical probabilities and values from now on are in this normalized model. We do not assert that small failure probabilities are preserved by normalization.
+
+\lead{Named and anonymous tokens.} Write \(p\in S^P\) for the positions of a finite set \(P\) of named labels. Write \(x\in S^T\) for the positions of the remaining labels, called anonymous. Their histogram is \(m_x(v)=|\{t:x(t)=v\}|\), their support is \(\supp x\), and their identities are still observable. Fix predicates \(g(p,U)\) for the goal and \(h(p,U)\) for safety. Both are downward closed in \(U\subseteq S\); evaluate them at \(U=\supp x\).
+
+Denote by \(V(p,m_x)\) the supremum of the probability of success before failure. It is the supremum over finite horizons, by continuity from below. Finite-horizon optimization is by backward induction: at goals use value one, at unsafe non-goals zero, and at safe non-goals with time remaining take the largest mean of the continuation values over actions. With no time remaining a non-goal has value zero. Fix a deterministic tie order. The value and the optimizing action depend only on time, \(p\) and \(m_x\), by invariance under relabelling. To obtain full histories through the horizon, specify a fixed action whenever the \emph{current} state is terminal and use the time-indexed rule elsewhere; ignore all events strictly after the stopping decision.
+
+At a safe state, \(V\) dominates the mean of its one-step continuation under any fixed action. At a goal this follows from \(V=1\); otherwise take that action, splice \(\varepsilon\)-optimal continuations at the finitely many successors and let \(\varepsilon\) decrease to zero. The same argument bounds the conditional success probability after a prefix with no earlier success by \(V\) at its last state: either safety already failed or the remaining rule is a legitimate policy.
+
+\lead{Deletion.} If \(m'\le m\) coordinatewise, then \(V(p,m')\ge V(p,m)\). Simulate deleted labels privately, choosing the same actions and drawing their independent transitions. Until the inherited success, safety persists, unless success occurs earlier. The same simulation can expose some retained anonymous labels individually as new named labels. In that case the new objective may change: the smaller experiment can attain at least the probability that the projected full path meets that objective. This last statement uses no downward-closure assumption.
+
+\newpage
+\sct{3}{Depth, patterns and scales}
+At depth \(d\), \(0\le d\le s\), allow \(|P|\le sd\) and require
+\[
+                  h(p,U)\ \Longrightarrow\ |U|+d\le s .
+\]
+Thus every nonterminal safe configuration leaves at least \(d\) sites outside the anonymous support. The basic problem has \(d=0\), safety automatic and \(g(p,U)\) meaning \(U\subseteq F\). Promoting a nonempty group to named status will reserve one new site by separation, rather than requiring all members of that group to occupy distinct sites.
+
+Set \(w=s+2\) and define integers
+\[
+\begin{aligned}
+ A&=2^{w^{24}}, & N&=2^{4w^3}, & K_{s+1}&=1,\\
+ R_d&=(A K_{d+1})^4, & K_d&=A R_d^{N+1} &&(d=s,\ldots,0).
+\end{aligned}
+\tag{1}
+\]
+The seed \(K_{s+1}\) is numerical only. A pure pattern \((p,C)\) permits any number of anonymous tokens on each site of \(C\subseteq S\) and none elsewhere.
+
+\lead{Theorem 2.} At every depth \(d\), if
+\[
+                     V(p,K_d\one_C)\ \ge\ 1-1/K_d ,
+\tag{2}
+\]
+then every finite realization of the pure pattern is almost surely winning.
+
+For the induction, fix \(d\), put \(K=K_{d+1}\), \(R=R_d\), and enlarge the family temporarily to patterns \((p,C,y)\), with at most \(s\) exceptional anonymous tokens, having histogram \(y\) outside \(C\) and zero on \(C\). A realization has exactly \(y\) off \(C\) and arbitrary counts on \(C\). The \(b\)-test uses \(b\one_C+y\). Write \(\good_b\) for the set of patterns where this test has value at least \(1-1/b\). There are at most
+\(s^{s^2}2^s(s+1)^s\le N\) patterns. By deletion the sets decrease as \(b\) increases. Along \(A,AR,\ldots,AR^{N+1}\) there are \(N+1\) transitions, so for some adjacent pair
+\[
+                    \good_B=\good_{BR}=:\good,\qquad B\ge A .
+\tag{3}
+\]
+Call its members good. The pair is chosen once for the whole depth-\(d\) problem, not separately for successive paths. A pattern satisfying (2) is good. We prove that \emph{all} realizations of every good pattern win.
+
+The large constants keep two losses separate. The base \(A\) controls transition prescriptions and flow pumping. The ratio \(R\) pays for deleting most tokens in a higher-depth experiment. We use
+\[
+ 4s^{s^2+2s}\le A<R,\qquad
+ s^2(A+1)\le R,\qquad
+ 2(2s+1)sK^2+8K\le R .
+\tag{4}
+\]
+These follow from (1), using \(s+1\le2^w\), \(A\ge64(s+1)^2\) and \(K\ge1\).
+
+\newpage
+\sct{4}{A path with safe side branches}
+
+Fix a good pure pattern \((p_0,C)\). Take its \(BR\)-test and a deterministic count-based policy on a finite horizon \(H\) failing with probability at most \(2/(BR)\), using the slack in the supremum. Include timeout at a non-goal as failure. If the conditional failure probability ever exceeds \(4/(BR)\), stop at its first such prefix. These prefixes are disjoint events of total probability at most \(1/2\), by summing their failure masses. Since \(2/(BR)<1/2\), there is a successful path of positive probability on which every prefix through success has conditional failure at most \(4/(BR)\).
+
+\lead{Admissible letters.} At a departure on this path let \(D\) be the anonymous sites with at least \(s^2 B\) tokens, and \(L\) all other occupied anonymous sites. For a general letter \((p,D,L,a)\) with disjoint \(D,L\), put
+\[
+ D'=\{z:\exists v\in D,\ v\xrightarrow{a}z\}.
+\]
+The letter is admissible if \(h(p,D\cup L)\) and the following test holds. For every supported named successor \(p'\), take any subset of \(L\) and prescribe a legal destination under \(a\) for one representative from each chosen site. Let \(y'\) count the representatives landing outside \(D'\). Then \((p',D',y')\in\good\). This includes the empty prescription and does not assume that the successor satisfies safety.
+
+\lead{Lemma 3.} Every departure of the selected path is admissible.
+
+\emph{Proof.} Safety holds along the path. Prescribe the named moves and those of the chosen representatives. This involves at most \(s^2+s\) independent rolls. For every \(z\in D'\), choose one incident origin \(v\in D\). Set aside a block of \(sB\) rolls there for \(z\). These blocks can be disjoint: each origin supplies at most \(s\) of them, and no light representative is among them.
+
+Some destination in a block receives at least \(B\) tokens on every outcome. By symmetry of the uniform distribution over the allowed destinations, the particular \(z\) gets at least \(B\) with probability at least \(1/s\). Thus with probability at least \(s^{-s^2-2s}\ge 4/A\), all prescriptions hold and every site of \(D'\) gets at least \(B\) tokens. This is a conditional estimate at the current prefix, not a bound on the probability of the entire path.
+
+On this event the mean residual failure probability is at most \(A/(BR)<1/B\). Some positive successor prefix therefore has conditional failure at most \(1/B\). There was no earlier termination, so the value there is at least \(1-1/B\). Deleting excess anonymous tokens leaves the \(B\)-test of the prescribed successor. Equation (3) proves the claim. \qend
+
+\lead{Corollary 4.} From any population supported on \(D\cup L\) with at most one anonymous token per site in \(L\), \emph{every} successor of this letter realizes a good pattern. Indeed all tokens from \(D\) land in \(D'\); use the actual destinations of the occupied light sites in the test. Safety at departure follows by downward closure.
+
+\newpage
+\sct{5}{Pumping the pure path}
+
+\lead{Flow input.} In a word of capacity matrices over \(v\) vertices, tokens traverse one edge per letter, subject to the corresponding entry in \(\N\cup\{\infty\}\). For a prescribed nonempty set of origin--destination pairs, the fair value is the supremum, over allowed words and their routings, of the minimum number of trajectories assigned to each pair. If the words are recognized by an \(m\)-state NFA and entries are \(0,1,\infty\), then a finite fair value is at most
+\[
+                (2v)^{(170\log_2 m+835)v^{12}} .
+\tag{5}
+\]
+See \cite[full version, Definition~12, Remark~36, Theorem~37]{flows}. An unused letter can ensure that the maximum finite entry of the alphabet is one.
+
+\lead{Lemma 5.} Every finite realization of a good pure pattern has a positive path to the goal, using admissible letters with at most one anonymous token at each light departure site.
+
+\emph{Proof.} For \(C=\varnothing\), use the named path already selected. Otherwise form an automaton over \(S\cup\{z\}\), where \(z\) is a fresh sink. Its states are all \(p\), all \((p,a)\) and a final state. Initially it is at \(p_0\). All unmentioned matrix entries are zero.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item From \(p\) to \((p,a)\) read a diagonal matrix: infinity on \(D\), one on \(L\), for any admissible \((p,D,L,a)\).
+\item From \((p,a)\) to any supported \(p'\) read the movement matrix, with infinity on \(v\xrightarrow{a}w\).
+\item From \(p\) to the final state allow transfers from each site in \(U\subseteq S\) to \(z\) with infinite capacity, whenever \(g(p,U)\) holds.
+\end{enumerate}
+There are \(m\le s^{s^2}(1+2^{s^2})+1\le N\) states. For \(v\le s+1\) the bound (5) is at most \(A\): take logarithms and use \(2(s+1)\le2^w\) and \(680w^3+835\le w^{11}\).
+
+The path in \S4 gives an accepted word carrying \(BR\) tokens from each \(c\in C\) to \(z\) if the unit entries are relaxed to \(s^2B\). Multiply its trajectory weights by \((A+1)/(BR)\le1/(s^2B)\), by (4). In the layered network this fractional flow respects the original capacities and carries \(A+1\) from each source. Cap infinite edges at total demand; add a supersource with edges of capacity \(A+1\) to the designated starts. Integral max flow saturates them all. This can require rerouting, not merely taking a subset of the original paths.
+
+The pairs \((c,z)\), \(c\in C\), simultaneously exceed (5). Thus their fair value is unbounded. Take a common accepted word carrying enough trajectories from every source, then discard the excess independently at each source. An accepting run fixes the named moves and the letters. The retained trajectories satisfy the unit restrictions and end in a subset of the allowed \(U\). The goal is downward there. Stop earlier if it was met before. \qend
+
+\newpage
+\sct{6}{Direct contacts before reaching a large site}
+
+The difficult branches in Corollary~4 contain exceptional tokens. The following bound controls how many other labels must be removed to keep a chosen token apart from a retained sample. It has no dependence on the number of rounds.
+
+Consider any deterministic policy depending on time, named positions and the anonymous histogram, with full histories extended through \(H\) as in \S2. In this section a site is \emph{heavy} at count \(B\), not \(s^2B\). All counts are of anonymous tokens. For a fixed anonymous label \(t\), let
+\[
+ \tau_t=\min\bigl(\{j\le H:m_{x_j}(x_j(t))\ge B\}\cup\{H\}\bigr).
+\]
+Let \(M_t\) consist of all labels \(u\) that occupy the same site as \(t\) at some time strictly before \(\tau_t\). We may include \(t\) itself. A label is light at time \(j\) when its site has fewer than \(B\) anonymous tokens.
+
+\lead{Lemma 6 (direct contacts).} \(\EE |M_t|\le 2sB\).
+
+\emph{Proof.} For each full history \(\pi\), let \(C_t(\pi)\) be the light labels at time \(\max(0,\tau_t-1)\); thus \(|C_t|\le sB\). For fixed \(t,u\), exchange their trajectories after their first common site, leaving the history unchanged if they never meet. Denote this operation by \(\sigma_u\). The first meeting stays the same. The operation is an involution preserving the probability of each history, because the counts, named paths and actions are unchanged. At the switching step the two labels have the same origin; all subsequent factors are just permuted. This first-meeting transposition is used in \cite[Appendix C.2, Claim~25]{full}.
+
+We use the transposition to prove a two-charge inequality for \emph{direct} meetings:
+\[
+ \one_{\{u\in M_t(\pi)\}}\ \le\
+ \one_{\{u\in C_t(\pi)\}}+\one_{\{u\in C_t(\sigma_u\pi)\}} .
+\tag{6}
+\]
+Suppose that the first meeting is at \(j<\tau_t\), and \(u\) is not light at \(\tau_t-1\). On the switched history \(t\) is heavy by that time, so its new stopping time \(\tau'_t\) satisfies
+\(j<\tau'_t\le\tau_t-1\): the two histories agree through the meeting, when \(t\) is still light. At \(\tau'_t-1\) the switched \(u\) sits on the original trajectory of \(t\), hence is light. This proves (6). If \(\tau_t=0\), there is nothing to check.
+
+Take expectations in (6) and then sum over \(u\). Each individual transposition preserves the law, so the result is at most \(2\EE|C_t|\le2sB\). \qend
+
+The stopping time used in (6) ignores the other exceptional labels. The joint stopping rule in the next section may not be preserved by the swap; it is used only through the fact that it stops no later than \(\tau_t\). No estimate on a transitive chain of meetings is needed.
+
+\newpage
+\sct{7}{Reducing the exceptional population}
+Let \((p,C,y)\in\good\) have \(q=\sum_v y(v)>0\). Fix \(d<s\) and designate the \(q\) exceptional labels by \(Q\). Consider a child problem with \(Q\) added to the named labels. At a child state write \(p'\) for the old named positions, \(x_Q\) for the new ones, \(Z=\supp x_Q\), and \(U\) for the remaining anonymous support. Safety requires \(h(p',Z\cup U)\) and \(Z\cap U=\varnothing\). Since \(Z\ne\varnothing\) and \(q\le s\), this meets the depth-\((d+1)\) conditions.
+
+The child goal is the disjunction of:
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item \(g(p',Z\cup U)\);
+\item for some \(D\supseteq U\), the set \(J=\{t\in Q:x_Q(t)\notin D\}\) is proper in \(Q\), and \((p',D,m_{x_Q|J})\in\good\).
+\end{enumerate}
+Both the goal and safety are downward in \(U\). In the second case, after forgetting the distinction of \(Q\), the parent realizes a good pattern with fewer than \(q\) exceptions.
+
+\lead{Lemma 7.} From the given named positions and the \(K\)-test on \(C\), the child has success value at least \(1-1/K\).
+
+\emph{Proof.} In the parent take the \(BR\)-test and a deterministic finite-horizon experiment failing with probability at most \(2/(BR)\). To this policy \(Q\) is anonymous. Split the \(BR\) ordinary labels at each site of \(C\) into \(BR/K\) indexed bundles of \(K\) each; \(K\mid R\). Join bundles with the same index across sites. These labels never include \(Q\).
+
+Stop at the first of the horizon, parent success or failure, or some \(t\in Q\) occupying a heavy site. Mark as defects all labels meeting a member of \(Q\) strictly before this stop, and all light labels at the stop. By Lemma~6 the expected total is at most \((2q+1)sB\). Some fixed bundle index therefore meets a defect with probability at most
+\((2q+1)sB\cdot K/(BR)\), also valid for empty bundles. Keep just this bundle and \(Q\) along with the old named labels, simulating the others privately. The index is fixed before the run; no controller has to predict the defects.
+
+Partition full histories by stopped prefix, retaining all label positions up to and including the stop. The probability of a cell with conditional failure greater than \(1/B\) is, summed over those cells, at most \(2/R\). By (4) the union of the three bad events has probability at most
+\[
+       \frac{(2q+1)sK}{R}+\frac{2}{BR}+\frac{2}{R}\ \le\ \frac1K .
+\]
+Outside them, child safety holds before the stop. A parent goal gives the first child goal by deletion. Otherwise some member of \(Q\) and \emph{all} visible anonymous labels are heavy. Take \(D\) to be the heavy sites. The conditional future gives parent value at least \(1-1/B\); keep \(B\) labels per heavy site and only \(J\) elsewhere. This is precisely the second clause of the child goal by (3). \qend
+
+\newpage
+\sct{8}{Closing the arena and bounding the test}
+
+\lead{Proof of Theorem 2.} Induct downward on \(d\). At \(d=s\), a good pattern with a positive number of exceptions must already meet the goal on its \(B\)-test: there is no room for anonymous support at a safe state, and the required success probability is positive. All realizations then meet the goal by deletion of support. At any earlier depth, Lemma~7 and the induction hypothesis yield almost-sure child success for every finite population on \(C\). Consequently from every realization with \(q>0\) the parent can almost surely reach its goal or a good realization with strictly fewer exceptions, safely until then. Indeed child states project simply by forgetting the extra designation. Every projected successor is legal, and every legal parent successor lifts using the very same labelled moves. This reasoning does not identify different labels merely because they share a site.
+
+Fix a finite ambient set of labels at this depth. Put in one set \(W\) all goal states, all realizations of good patterns, and all states of the projected recovery arenas just obtained. From each non-goal good pure realization, record a path supplied by Lemma~5. Every departure is safe and \emph{all} successors are in good realizations by Corollary~4. The same closure holds at later departures on these paths, although the original history used to obtain the letters need not itself be an arena.
+
+From a good realization with \(q>0\) there is a path within its recovery arena to the goal or to a good realization with fewer exceptions. The same is true from intermediate recovery states, with respect to the original recovery's \(q\). All their preterminal actions preserve \(W\). Induction on \(q\), using the pure paths as the base, gives paths to the parent goal from all of \(W\). The induction concerns one positive path, not the behavior of every branch: an accidental successor of a pure action may have new exceptions. The finite-arena argument in \S2 is exactly what converts this closure and progress into almost-sure winning. This proves Theorem~2. \qend
+
+\lead{Proof of the upper bound in Theorem 1.} Apply Theorem~2 at depth zero with \(C=\{i\}\). If the \(K_0\)-population wins, its normalized value is one, so all populations win. In fact it suffices that its normalized value be at least \(1-1/K_0\). A finite cut-off is therefore at most \(K_0\).
+
+To estimate (1), put \(a=w^{24}\), \(b=4w^3\) and \(E_j=\log_2 K_{s+1-j}\). Then
+\[
+ E_0=0,\qquad E_{j+1}=a+4(N+1)(a+E_j),\qquad
+ a+E_{j+1}\le 16N(a+E_j).
+\]
+Since \(a\le2^{24w}\) and \(N=2^b\), we obtain \(E_{s+1}\le 2^{24w+(4+b)(s+1)}\), as required. \qend
+
+\newpage
+\sct{9}{A counter with an exact cut-off}
+
+We include a fully specified variant of the splitting and binary-counter construction in \cite[\S7.2]{gmt}. We put the first split into the initialization and use upward binary carries throughout. This makes the number of splits unambiguous. The construction below is not a claim of a new lower-bound scale.
+
+For \(u\ge1\), take the states
+\[
+                 i,\ X,\ L,\ R,\ f,\ \bot,\quad
+                 0_j,\ 1_j\quad(0\le j<u).
+\]
+Initially all tokens are at \(i\); the target is \(\{f\}\). Both \(f\) and \(\bot\) are absorbing. Unspecified transitions of live states go to \(\bot\). All nondeterministic supports are sampled uniformly and independently.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \emph{Start} sends \(i\) to any of \(L,R,0_0,\ldots,0_{u-1}\).
+\item \emph{Keep-left} sends \(L\) to \(X\), \(R\) to \(f\) and fixes all bit states. \emph{Keep-right} interchanges the roles of \(L,R\).
+\item \emph{Increment \(j\)} sends \(X\) to \(L\) or \(R\). It fixes bits above \(j\), sends \(0_j\) to \(1_j\), and sends \(1_k\) to \(0_k\) for each \(k<j\). In particular a \(1_j\) or a lower \(0_k\) would lose.
+\item \emph{Stop} sends all \(1_j\) to \(f\).
+\end{itemize}
+
+All copies of a present bit stay synchronized. With all bits present, a legal increment must use the lowest zero bit. Starting at zero, exactly \(2^u-1\) increments take the counter to all ones. Including initialization there are \(2^u\) splits. Keeping the smaller half after each split reduces the stock from \(m\) non-bit tokens to at most \(\lfloor m/2^{2^u}\rfloor\). If \(n<2^{2^u}+u\), all bits present implies \(m<2^{2^u}\); hence one can drain the stock and stop. Empty splits cause no difficulty: a keep action still fixes the bits.
+
+If bit \(j\) is absent, first keep the smaller pile after Start. Repeatedly run the virtual lower \(j\) bits from zero to all ones and then increment \(j\). This resets the represented lower bits, and the absent bit imposes no constraint. Higher bits remain zero. Keep the smaller pile after every subsequent split. Even if further bits are absent, the virtual word is legal on every represented bit. For \(j=0\) the lower word is empty. Finitely many cycles drain any finite stock. Starting again with all represented bits zero, follow the full increment word, still keeping after each increment, and stop. Section~2 removes any memory used by the virtual counter.
+
+Conversely at \(n=2^{2^u}+u\), with positive probability Start produces one token per bit and two equal piles of non-bit tokens. Conditional on a strategy avoiding an immediate loss, while stock remains the actions are forced up to which pile to keep. Require every later split also to divide evenly. This finite event has positive probability under either choice and leaves one token in \(X\) at all ones, with no legal winning move. An earlier invalid action already loses. Thus no strategy wins almost surely, proving the claimed exact cut-off. \qend
+
+\newpage
+\sct{10}{Proof dependencies and verification}
+The upper bound uses the winning-arena characterization of \cite{gmt} and the quantitative regular fair-flow theorem \cite{flows}. These are distinct inputs: (5) applies only after constructing the admissible language, and does not itself establish a population cut-off. Our argument uses the symbolic and flow ideas of \cite{cfo,gmt} and the transposition in \cite{full}. The finite plateau, the direct-contact estimate at a token-specific stopping time and the fixed visible bundle are the quantitative steps used here.
+
+\lead{Lean verification.} The accompanying development uses Lean~4.33.1 and Mathlib. In the namespace \texttt{Cutoff}, the main proof interfaces are as follows.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item \texttt{Dist.lucky}, \texttt{Packing.letter} and \texttt{Packing.all\_moves} prove prefix selection, the conditional transfer and off-path closure. The counting proof encodes legal successors by swapping an often-attained destination with a prescribed one in each reserved block.
+\item \texttt{Network.Program.expand} includes integral flow rounding, trajectory decomposition and the automaton. Its explicit hypothesis \texttt{Network.RegularBound} is the specialization of (5) described in \S5.
+\item \texttt{charge}, \texttt{contacts}, \texttt{isolate} and \texttt{Levels.upgrade} prove (6), its weighted estimate, selection of a visible bundle and the move to the next depth.
+\item \texttt{Game.close}, \texttt{Levels.level\_step}, \texttt{Levels.threshold} and \texttt{Levels.cutoff} assemble the finite arenas and prove the quantitative induction and final bound.
+\end{itemize}
+
+The final wrapper \texttt{Levels.FiniteDP.cutoff} assumes only the cited regular bound and a single-population Bellman interface. As justified in \S2, values in \([0,1]\) are one on goals and dominate each safe one-step mean. Near-optimal finite count policies have product trajectory weights, the uniform one-step cylinder law and the continuation inequality before success. Lean derives projection and deletion; it does not assume a comparison between populations. Existence of the interface, support normalization, the qualitative arena equivalence, the cited flow theorem and the lower construction are paper arguments, not Lean axioms. Five exact Python checks test finite cases only.
+
+\lead{Disclosure.} AI assistance was used in developing the arguments, formal proofs, checks and exposition. This is a preprint, not a peer-reviewed publication.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{adv} N. Bertrand, M. Dewaskar, B. Genest, H. Gimbert and A. A. Godbole.
+\fref{https://doi.org/10.23638/LMCS-15(3:6)2019}{Controlling a Population}.
+\emph{Logical Methods in Computer Science} 15(3:6), 2019.
+\bibitem{cfo} T. Colcombet, N. Fijalkow and P. Ohlmann.
+\fref{https://doi.org/10.46298/LMCS-17(4:12)2021}{Controlling a Random Population}.
+\emph{Logical Methods in Computer Science} 17(4:12), 2021.
+\bibitem{gmt} H. Gimbert, C. Mascle and P. Totzke.
+\fref{https://doi.org/10.4230/LIPIcs.ICALP.2026.180}{Optimally Controlling a Random Population}.
+\emph{ICALP 2026}, LIPIcs 374, article 180.
+\bibitem{full} H. Gimbert, C. Mascle and P. Totzke.
+Optimally Controlling a Random Population, full version.
+\fref{https://arxiv.org/abs/2411.15181v4}{arXiv:2411.15181v4}, 2026.
+\bibitem{flows} H. Gimbert, C. Mascle and P. Totzke.
+\fref{https://doi.org/10.4230/LIPIcs.ICALP.2026.98}{Optimal Sequential Flows}.
+\emph{ICALP 2026}, LIPIcs 374, article 98. Full version: \fref{https://arxiv.org/abs/2511.13806v2}{arXiv:2511.13806v2}.
+\end{thebibliography}
+\endgroup
+\end{document}

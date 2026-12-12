@@ -1,0 +1,128 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Checking Contact
+'Cutoff.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.swap_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exchange
+'Cutoff.shift_invol' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.same_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Law.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Average
+'Cutoff.contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Visibility
+'Cutoff.Dist.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Dist.bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scale
+'Cutoff.Size.step' depends on axioms: [propext]
+'Cutoff.Size.cutoff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Size.pump_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Plateau
+'Cutoff.Size.pattern_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Size.automaton_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Size.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Resources
+'Cutoff.Size.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Size.bundles' depends on axioms: [propext]
+'Cutoff.Size.spill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Size.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Lucky
+'Cutoff.Dist.lucky' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Dist.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Recovery
+'Cutoff.Dist.posterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Recovery.downward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Recovery.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transfer
+'Cutoff.Recovery.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Recovery.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Packing
+'Cutoff.Packing.Blocks.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Select
+'Cutoff.Packing.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Packing.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Letters
+'Cutoff.Packing.letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Packing.all_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Arena
+'Cutoff.Game.project' does not depend on any axioms
+'Cutoff.Game.close' depends on axioms: [propext, Quot.sound]
+Checking Maximum
+'Cutoff.Game.Path.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Game.value_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Game.bellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Program
+Checking Integral
+'Cutoff.Network.Net.augment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Net.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Routes
+'Cutoff.Network.Net.walk_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Net.routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Transit
+'Cutoff.Network.Net.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Layered
+'Cutoff.Network.Word.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Word.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Word.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LinearFlow
+'Cutoff.Network.Machine.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.pump' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Recording
+'Cutoff.Network.Machine.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Machine.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Machine.write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Machine.read_inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Channels
+'Cutoff.Network.permit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Program.diagonal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Program.one_per_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Protocol
+'Cutoff.Network.Program.encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Program.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Automaton
+'Cutoff.Network.Machine.flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Program.phases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Network.Program.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Portal
+'Cutoff.Levels.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiniteLaw
+'Cutoff.Levels.at_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.Plan.at_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThinLabels
+'Cutoff.Levels.observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pure
+'Cutoff.Levels.Plan.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.Plan.play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.guarded_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Conclusion
+'Cutoff.Levels.saturated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.level_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.all_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.value_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Subroll
+'Cutoff.Levels.Subroll.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.Super.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stopping
+'Cutoff.Dist.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Dist.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Observe
+'Cutoff.Levels.Plan.uniform_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.Plan.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.Plan.observe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dynamic
+'Cutoff.Levels.FiniteDP.viable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.FiniteDP.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.Values.ofBellman' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.FiniteDP.ordinary_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cutoff.Levels.FiniteDP.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 34 modules; 91 axiom reports; fresh local objects.

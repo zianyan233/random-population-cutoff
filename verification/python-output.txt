@@ -1,0 +1,15 @@
+tokens=2; sites=2; horizon=0; all paths=4; checks=48; charged=0; requiring swap=0; largest ratio to 2sB=0
+tokens=4; sites=2; horizon=2; all paths=4096; checks=327680; charged=113920; requiring swap=768; largest ratio to 2sB=1/5
+tokens=3; sites=2; horizon=3; all paths=4096; checks=147456; charged=56832; requiring swap=0; largest ratio to 2sB=3/16
+tokens=2; sites=3; horizon=3; all paths=6561; checks=78732; charged=31104; requiring swap=0; largest ratio to 2sB=1/9
+tokens=5; sites=2; horizon=1; all paths=1024; checks=153600; charged=40960; requiring swap=0; largest ratio to 2sB=5/24
+Infinite-horizon exact: n=24, B=3; 1 < E|met| < 2; bound=12 < n
+Infinite-horizon exact: n=64, B=5; 2 < E|met| < 3; bound=20 < n
+Infinite-horizon exact: n=128, B=7; 4 < E|met| < 5; bound=28 < n
+prescriptions=2116; off-path closures=6468; raw outcome multiplicities=13469319585684; smallest anonymous mass=1/4
+matched labelled counts=209952, positive=90088, compression tests=45044
+0/4 direct subchoices work; unit-capacity transfer after rerouting: PASS
+u=1; states=8; populations=1..6; histograms=176; rounds=3; first loss=5
+u=2; states=10; populations=1..19; histograms=34049; rounds=5; first loss=18
+case-by-state exact comparison: 316800, strictly fractional: 15312
+PASS: 5 finite exact checks, no simulation or floating-point tolerances.
